@@ -1,0 +1,33 @@
+# ============================================================
+# Lexis — .htaccess dla SPA (React Router) + API PHP
+# Plik trafia do ~/public_html/lexis/ na serwerze jawor
+# ============================================================
+
+RewriteEngine On
+RewriteBase /~23_skiba/lexis/
+
+# Pozwalamy bezpośredni dostęp do plików API i statycznych assetów
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Wszystkie pozostałe ścieżki → index.html (SPA routing)
+RewriteRule ^ index.html [L]
+
+# Cache statycznych zasobów
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+</IfModule>
+
+# Kompresja
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json
+</IfModule>
+
+# Wyłącz listowanie katalogów
+Options -Indexes
